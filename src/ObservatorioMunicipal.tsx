@@ -825,7 +825,7 @@ export default function ObservatorioMunicipal({
                                                 </span>
                                             </div>
 
-                                            {estacao.experimental && (
+                                            {estacao.experimental && codigoMunicipio !== '2305654' && (
                                                 <p
                                                     style={{
                                                         fontSize: '11px',

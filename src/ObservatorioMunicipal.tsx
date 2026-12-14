@@ -455,7 +455,7 @@ export default function ObservatorioMunicipal({
                                         <span>
                                             Referência:{' '}
                                             {dadosAtuais.horario.replace('T', ' às ')}
-                                            {' • Fortaleza'}
+                                            {' • Horário do Ceará'}
                                         </span>
                                     </div>
 

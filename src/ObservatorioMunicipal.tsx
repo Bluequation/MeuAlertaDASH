@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { consultarOpenMeteoComCache } from './openMeteoCache';
 import type {
     Geometry,
@@ -100,6 +100,52 @@ const INDICADORES = [
         tom: 'vento'
     }
 ] as const;
+
+function IndicadorNovaLeitura({ recebidoEm }: { recebidoEm: number }) {
+    const ponto = useRef<HTMLSpanElement>(null);
+    const ultimaLeitura = useRef(recebidoEm);
+
+    useEffect(() => {
+        const anterior = ultimaLeitura.current;
+        ultimaLeitura.current = recebidoEm;
+
+        if (
+            recebidoEm <= anterior ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+            return;
+        }
+
+        const pulso = ponto.current?.animate(
+            [
+                { opacity: 0.55, transform: 'scale(1)', backgroundColor: '#8190A2' },
+                { opacity: 1, transform: 'scale(1.45)', backgroundColor: '#287856' },
+                { opacity: 0.55, transform: 'scale(1)', backgroundColor: '#8190A2' }
+            ],
+            { duration: 650, easing: 'ease-in-out' }
+        );
+
+        return () => pulso?.cancel();
+    }, [recebidoEm]);
+
+    return (
+        <span
+            ref={ponto}
+            aria-hidden="true"
+            title="Pulsa quando chega uma nova leitura"
+            style={{
+                display: 'inline-block',
+                width: '6px',
+                height: '6px',
+                marginInlineEnd: '5px',
+                verticalAlign: 'middle',
+                borderRadius: '50%',
+                backgroundColor: '#8190A2',
+                opacity: 0.55
+            }}
+        />
+    );
+}
 
 export default function ObservatorioMunicipal({
     municipio,
@@ -879,6 +925,7 @@ export default function ObservatorioMunicipal({
                                                     marginTop: '14px'
                                                 }}
                                             >
+                                                {leitura && <IndicadorNovaLeitura recebidoEm={leitura.recebidoEm} />}
                                                 {leitura
                                                     ? `Última leitura: ${new Date(
                                                         leitura.recebidoEm

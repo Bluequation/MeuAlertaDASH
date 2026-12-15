@@ -1856,6 +1856,7 @@ function App() {
           });
         });
 
+        setAgoraMeteo(Date.now());
         setEstacoesMeteo(lista);
         setCarregandoMeteo(false);
         setErroMeteo(null);
